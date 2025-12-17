@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import argparse
 import os
 import subprocess
@@ -34,7 +35,7 @@ def generate_report(target_url, output_dir, nmap_file, nikto_file):
 
     print("\n" + "="*20 + " Generating Report " + "="*20)
 
-    with open(report_file, 'w') as f:
+    with open(report_file, 'w', encoding='utf-8') as f:
         f.write("="*50 + "\n")
         f.write(f"Vulnerability Scan Report for: {target_url}\n")
         f.write(f"Report Generated On: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
@@ -42,7 +43,7 @@ def generate_report(target_url, output_dir, nmap_file, nikto_file):
 
         f.write("-" * 20 + " Nmap Scan Results " + "-" * 20 + "\n\n")
         if os.path.exists(nmap_file):
-            with open(nmap_file, 'r') as nmap_results:
+            with open(nmap_file, 'r', encoding='utf-8') as nmap_results:
                 f.write(nmap_results.read())
         else:
             f.write("Nmap scan did not complete or results are unavailable.\n")
@@ -51,14 +52,14 @@ def generate_report(target_url, output_dir, nmap_file, nikto_file):
 
         f.write("-" * 20 + " Nikto Scan Results " + "-" * 20 + "\n\n")
         if os.path.exists(nikto_file):
-            with open(nikto_file, 'r') as nikto_results:
+            with open(nikto_file, 'r', encoding='utf-8') as nikto_results:
                 f.write(nikto_results.read())
         else:
             f.write("Nikto scan did not complete or results are unavailable.\n")
 
     absolute_path = os.path.abspath(report_file)
     print(f"[+] Combined report saved to {report_file}")
-    print(f"\n[***] Report file location: {absolute_path} [***]")
+    print(f"\n[***] مكان ملف التقرير: {absolute_path} [***]")
     return report_file
 
 def main():
